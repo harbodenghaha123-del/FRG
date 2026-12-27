@@ -57,7 +57,7 @@ Atlas、Hera 上原来的 `AttnDrag2Rect`、`AttnDragFrontier` 目录先留作�
 2026-12-27 核对：
 
 - Atlas 访问 `https://github.com` 超时，服务器上不能直接 `git clone` / `git pull`。在 Atlas 能访问 GitHub 之前，服务器同步按这个顺序做：本地先与 GitHub 对齐，再把同一 commit 送到 Atlas。Atlas 恢复访问 GitHub 之后，改回在服务器上 `git pull --ff-only origin main`。
-- Hera 可以访问 GitHub。`/home/denghaobo/projects/FRG` 已从 GitHub clone，之后在 Hera 上直接 `git pull --ff-only origin main`。
+- Hera 已从 GitHub clone 出 `/home/denghaobo/projects/FRG`。之后先试 `git pull --ff-only origin main`。若 GitHub TLS 失败，就和 Atlas 一样，由本地把同一 commit 送过去。
 
 dimanche 的本地路径和服务器路径，等对方确认后补进本节。在那之前，dimanche 把自己的路径写在本地文件 `machines.local.md`，这个文件不提交。
 
