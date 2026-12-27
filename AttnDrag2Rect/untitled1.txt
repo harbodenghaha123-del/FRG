@@ -1,0 +1,47 @@
+=================iteration:33==================
+100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 16/16 [00:01<00:00, 13.93it/s]
+  6%|██████▌                                                                                                  | 1/16 [00:00<00:09,  1.51it/s]> /root/autodl-tmp/AttnDrag2Rect/drag_utils/attntools/guidance_functions.py(92)fix_shapes_l1()
+-> for o in indices:
+(Pdb) indices
+tensor([1, 2, 3, 4, 5, 6])
+(Pdb) orig_attns.shape
+*** AttributeError: 'dict' object has no attribute 'shape'
+(Pdb) edit_attn_map_integrated.shape
+*** NameError: name 'edit_attn_map_integrated' is not defined
+(Pdb) n
+> /root/autodl-tmp/AttnDrag2Rect/drag_utils/attntools/guidance_functions.py(93)fix_shapes_l1()
+-> deltas = []
+(Pdb) n
+> /root/autodl-tmp/AttnDrag2Rect/drag_utils/attntools/guidance_functions.py(94)fix_shapes_l1()
+-> for edit_attn_map_integrated, ori_attn_map_integrated in zip(edit_attns[location], orig_attns[location]):
+(Pdb) n
+> /root/autodl-tmp/AttnDrag2Rect/drag_utils/attntools/guidance_functions.py(95)fix_shapes_l1()
+-> edit_attn_map = edit_attn_map_integrated.chunk(2)[1]
+(Pdb) edit_attn_map_integrated.shape
+torch.Size([8, 48, 77])
+(Pdb) orig_attn_map_integrated.shape
+*** NameError: name 'orig_attn_map_integrated' is not defined
+(Pdb) ori_attn_map_integrated.shape
+torch.Size([8, 48, 77])
+(Pdb) n
+> /root/autodl-tmp/AttnDrag2Rect/drag_utils/attntools/guidance_functions.py(96)fix_shapes_l1()
+-> ori_attn_map = ori_attn_map_integrated.chunk(2)[1]
+(Pdb) n
+> /root/autodl-tmp/AttnDrag2Rect/drag_utils/attntools/guidance_functions.py(97)fix_shapes_l1()
+-> b, i, _ = edit_attn_map.shape
+(Pdb) ori_attn_map.shape
+torch.Size([4, 48, 77])
+(Pdb) edit_attn_map.shape
+torch.Size([4, 48, 77])
+(Pdb) n
+> /root/autodl-tmp/AttnDrag2Rect/drag_utils/attntools/guidance_functions.py(98)fix_shapes_l1()
+-> H = W = int(np.sqrt(i))
+(Pdb) n
+> /root/autodl-tmp/AttnDrag2Rect/drag_utils/attntools/guidance_functions.py(99)fix_shapes_l1()
+-> orig, edit = ori_attn_map[:,:,o], edit_attn_map[:,:,o]
+(Pdb) H
+6
+(Pdb) W
+6
+(Pdb) indices
+tensor([1, 2, 3, 4, 5, 6])

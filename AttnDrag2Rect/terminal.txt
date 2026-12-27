@@ -1,0 +1,579 @@
+terminal print attention:
+2%|██▏                                                                                                     | 6/286 [00:02<01:48,  2.59it/s]is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=320, out_features=320, bias=False)
+  (to_v): Linear(in_features=320, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=768, out_features=320, bias=False)
+  (to_v): Linear(in_features=768, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=320, out_features=320, bias=False)
+  (to_v): Linear(in_features=320, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=768, out_features=320, bias=False)
+  (to_v): Linear(in_features=768, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=640, out_features=640, bias=False)
+  (to_v): Linear(in_features=640, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=768, out_features=640, bias=False)
+  (to_v): Linear(in_features=768, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=640, out_features=640, bias=False)
+  (to_v): Linear(in_features=640, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=768, out_features=640, bias=False)
+  (to_v): Linear(in_features=768, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=640, out_features=640, bias=False)
+  (to_v): Linear(in_features=640, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=768, out_features=640, bias=False)
+  (to_v): Linear(in_features=768, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=640, out_features=640, bias=False)
+  (to_v): Linear(in_features=640, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=768, out_features=640, bias=False)
+  (to_v): Linear(in_features=768, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=640, out_features=640, bias=False)
+  (to_v): Linear(in_features=640, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=768, out_features=640, bias=False)
+  (to_v): Linear(in_features=768, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=320, out_features=320, bias=False)
+  (to_v): Linear(in_features=320, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=768, out_features=320, bias=False)
+  (to_v): Linear(in_features=768, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=320, out_features=320, bias=False)
+  (to_v): Linear(in_features=320, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=768, out_features=320, bias=False)
+  (to_v): Linear(in_features=768, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=320, out_features=320, bias=False)
+  (to_v): Linear(in_features=320, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=768, out_features=320, bias=False)
+  (to_v): Linear(in_features=768, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=320, out_features=320, bias=False)
+  (to_v): Linear(in_features=320, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=768, out_features=320, bias=False)
+  (to_v): Linear(in_features=768, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=320, out_features=320, bias=False)
+  (to_v): Linear(in_features=320, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=768, out_features=320, bias=False)
+  (to_v): Linear(in_features=768, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=640, out_features=640, bias=False)
+  (to_v): Linear(in_features=640, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=768, out_features=640, bias=False)
+  (to_v): Linear(in_features=768, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=640, out_features=640, bias=False)
+  (to_v): Linear(in_features=640, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=768, out_features=640, bias=False)
+  (to_v): Linear(in_features=768, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_v): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=1280, out_features=1280, bias=False)
+  (to_k): Linear(in_features=768, out_features=1280, bias=False)
+  (to_v): Linear(in_features=768, out_features=1280, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=1280, out_features=1280, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=640, out_features=640, bias=False)
+  (to_v): Linear(in_features=640, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=768, out_features=640, bias=False)
+  (to_v): Linear(in_features=768, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=640, out_features=640, bias=False)
+  (to_v): Linear(in_features=640, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=768, out_features=640, bias=False)
+  (to_v): Linear(in_features=768, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=640, out_features=640, bias=False)
+  (to_v): Linear(in_features=640, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=640, out_features=640, bias=False)
+  (to_k): Linear(in_features=768, out_features=640, bias=False)
+  (to_v): Linear(in_features=768, out_features=640, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=640, out_features=640, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=320, out_features=320, bias=False)
+  (to_v): Linear(in_features=320, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=768, out_features=320, bias=False)
+  (to_v): Linear(in_features=768, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=320, out_features=320, bias=False)
+  (to_v): Linear(in_features=320, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=768, out_features=320, bias=False)
+  (to_v): Linear(in_features=768, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:False;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=320, out_features=320, bias=False)
+  (to_v): Linear(in_features=320, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+is_cross:True;attn:Attention(
+  (to_q): Linear(in_features=320, out_features=320, bias=False)
+  (to_k): Linear(in_features=768, out_features=320, bias=False)
+  (to_v): Linear(in_features=768, out_features=320, bias=False)
+  (to_out): ModuleList(
+    (0): Linear(in_features=320, out_features=320, bias=True)
+    (1): Dropout(p=0.0, inplace=False)
+  )
+)
+  2%|██▏                                                                                                     | 6/286 [00:02<02:17,  2.03it/s]
+T

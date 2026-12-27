@@ -1,0 +1,21 @@
+/root/autodl-tmp/Flickr1024/1/input/001.png
+/root/autodl-tmp/Flickr1024/1/mask/001.png
+Loading model from runwayml/stable-diffusion-v1-5.
+/root/autodl-tmp/Flickr1024/1/input/002.png
+/root/autodl-tmp/Flickr1024/1/mask/002.png
+Loading model from runwayml/stable-diffusion-v1-5.
+/root/autodl-tmp/Flickr1024/1/input/003.png
+/root/autodl-tmp/Flickr1024/1/mask/003.png
+Loading model from runwayml/stable-diffusion-v1-5.
+/root/autodl-tmp/Flickr1024/1/input/005.png
+/root/autodl-tmp/Flickr1024/1/mask/005.png
+Loading model from runwayml/stable-diffusion-v1-5.
+/root/autodl-tmp/Flickr1024/1/input/006.png
+/root/autodl-tmp/Flickr1024/1/mask/006.png
+Loading model from runwayml/stable-diffusion-v1-5.
+/root/autodl-tmp/Flickr1024/1/input/007.png
+/root/autodl-tmp/Flickr1024/1/mask/007.png
+Loading model from runwayml/stable-diffusion-v1-5.
+/root/autodl-tmp/Flickr1024/1/input/008.png
+/root/autodl-tmp/Flickr1024/1/mask/008.png
+Loading model from runwayml/stable-diffusion-v1-5.

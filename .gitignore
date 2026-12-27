@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Local env and secrets
+.env
+.env.*
+*.pem
+id_rsa
+id_rsa.*
+machines.local.md
+GPU远程访问说明.md
+
+# Generated dumps, logs, caches
+save_temp/
+*.log
+*.tmp
+
+# Model weights and datasets stay on each person's server
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+models/
+datasets/
+data/
+lora/
+
+# Large experiment outputs
+**/output*/
+**/result*/
+**/runs/**
+!**/runs/.gitkeep
+
+# Accidental pip redirect leftovers
+=0.15.0
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
