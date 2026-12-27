@@ -23,19 +23,46 @@
 
 直接裁剪会丢掉边缘内容。直接对黑洞做 inpainting，洞的边界是斜的、碎的，补出来的结构和接缝不稳定。这三条路线都先用几何把内容搬到更规则的边界上，再让扩散模型补剩下的空洞。
 
-共同骨架是：
+共同骨架如下。前两代走完这一整段就出矩形图；第三代会在这之后再加一步 inpainting。
 
-```text
-拼接图 + 内容 mask
-    -> 由 mask 生成 source / target 点对
-    -> 编码到潜空间
-    -> 反演到中间噪声
-    -> 回程中把 source 格子 copy-paste 到 target 格子
-    -> 可选：用注意力或特征做内容约束
-    -> 解码出图
+```mermaid
+flowchart TD
+    A["拼接图 I_in + 内容 mask M_content"] --> B["由 mask 生成 handle 和 target"]
+    B --> C["preview_out_image_m 得到 source / target 点对"]
+    C --> D["VAE 编码到潜空间"]
+    D --> E["反演到中间噪声 start_t"]
+    E --> F["回程去噪"]
+    F --> G{"当前噪声还高于 end_t ?"}
+    G -->|是| H["copy-paste: source 格子拷到 target 格子"]
+    G -->|否| I["只做普通去噪"]
+    H --> J{"打开内容约束?"}
+    I --> J
+    J -->|是| K["用注意力或特征修正速度 / 噪声"]
+    J -->|否| L["模型自己预测下一步"]
+    K --> M{"回到干净 latent ?"}
+    L --> M
+    M -->|否| F
+    M -->|是| N["VAE 解码"]
+    N --> O["输出图"]
 ```
 
 点对不是手点的。`preview_out_image_m` 把 handle 区域按行列缩放到 target 区域，得到每个 target 像素对应的 source 位置。随后只保留边界附近、或 target 落在空洞里的点。拖点发生在 VAE 潜空间格子上，不是在 RGB 像素上直接涂抹。
+
+```mermaid
+flowchart LR
+    subgraph geom ["几何：只看 mask"]
+        M["M_content"] --> H["handle: 内容区去边"]
+        M --> T["target: 前两代是全图画布"]
+        H --> P["行列缩放得到点对"]
+        T --> P
+    end
+    subgraph latent ["编辑：潜空间格子"]
+        P --> S["source 格子"]
+        P --> Dst["target 格子"]
+        S --> C["copy-paste"]
+        Dst --> C
+    end
+```
 
 ## 2. 三条路线的共同点和区别
 
@@ -56,6 +83,27 @@
 
 前两代的差别主要在基座和采样器。第三代的差别在几何目标：宽洞不再强行拉到画布边，而是留成正交台阶，交给后面的补全。
 
+```mermaid
+flowchart TD
+    In["同一输入: 拼接图 + M_content"] --> G1["AttnDrag2Rect"]
+    In --> G2["AttnDragFrontier"]
+    In --> G3["AttnDragPiecewise"]
+
+    G1 --> T1["target = 整张画布矩形"]
+    G2 --> T2["target = 整张画布矩形"]
+    G3 --> T3["target = piecewise 正交边界 M_pw"]
+
+    T1 --> M1["SD1.5 copy-paste 拖点"]
+    T2 --> M2["Z-Image / Klein copy-paste 拖点"]
+    T3 --> M3["阶段一: Z-Image copy-paste"]
+
+    M1 --> O1["模型在去噪中填洞, 直接出矩形图"]
+    M2 --> O2["模型在去噪中填洞, 直接出矩形图"]
+    M3 --> Z["I_pw = I_drag * M_pw, 洞外置 0"]
+    Z --> M4["阶段二: 按 1 - M_pw inpaint"]
+    M4 --> O3["合成完整矩形图"]
+```
+
 参考论文 *Content-Preserving Image Stitching With Piecewise Rectangular Boundary Constraints* 用网格能量迭代优化 piecewise 边界。本仓库前两代没有走那条优化；第三代借用它的边界形状，实现仍打算沿用现有的一步 copy-paste。
 
 ## 3. AttnDrag2Rect：SD1.5 整图矩形化
@@ -64,20 +112,25 @@
 
 ### 3.1 流程
 
-```text
-读入图像和 mask
-    -> mask >= 250 视为内容
-    -> handle = 内容区去掉一圈边
-    -> target = 整张画布，全 1
-    -> preview_out_image_m(image, [handle, target]) 得到点对
-    -> 点坐标除以 8，对齐 SD1.5 潜空间
-    -> auto_drag:
-         编码
-         DDIM/SDE 反演到 start_t
-         回程在 end_t 之前 copy_and_paste
-         同一步用 consistency_keep 做注意力约束
-         解码
-    -> 写出矩形结果图
+```mermaid
+flowchart TD
+    A["region_fill_attn.py"] --> B["读图像和 mask"]
+    B --> C["mask >= 250 视为内容"]
+    C --> D["handle = 内容去边"]
+    C --> E["target = 全 1 画布"]
+    D --> F["preview_out_image_m"]
+    E --> F
+    F --> G["点坐标 // 8"]
+    G --> H["auto_drag"]
+    H --> I["VAE 编码"]
+    I --> J["反演到 start_t = 0.4"]
+    J --> K["回程 40 步"]
+    K --> L{"t >= end_t = 0.3 ?"}
+    L -->|是| M["copy_and_paste"]
+    L -->|否| N["不再拷贝"]
+    M --> O["consistency_keep 注意力约束"]
+    N --> O
+    O --> P["解码并写出矩形图"]
 ```
 
 `region_fill_attn.py` 里的关键调用是：
@@ -138,17 +191,36 @@ SD1.5 矩形化主路径已经能跑。本地 `smoke_sd15/stats.json` 记录过�
 
 ### 4.1 流程
 
-```text
-读入图像和 mask，长边缩到 512，边长对齐到 16
-    -> content_regions: handle 来自内容，target 仍是全 1
-    -> preview_out_image_m 得到像素点对
-    -> backend.encode
-    -> 按 flow Euler 从干净 latent 反演到 start_t
-    -> 回程:
-         sigma >= end_t 时 copy_and_paste
-         可选 consistency_keep 或内容区特征约束
-         Euler 走一步
-    -> backend.decode
+几何与第一代相同，换掉的是基座、潜空间格子和采样器。
+
+```mermaid
+flowchart TD
+    A["attnflow/tasks/rectangle.py"] --> B["长边缩到 512, 边长对齐 16"]
+    B --> C["content_regions"]
+    C --> D["handle 来自内容"]
+    C --> E["target 仍是全 1 画布"]
+    D --> F["pixel_point_pairs"]
+    E --> F
+    F --> G{"选择 backend"}
+    G --> H["Z-Image: stride 8, 16 通道"]
+    G --> I["Klein: 打包后 stride 16, 128 通道"]
+    H --> J["run_drag"]
+    I --> J
+    J --> K["backend.encode"]
+    K --> L["flow Euler 反演到 start_t"]
+    L --> M["回程 12 步"]
+    M --> N{"sigma >= end_t ?"}
+    N -->|是| O["按 latent_stride copy_and_paste"]
+    N -->|否| P["不拷贝"]
+    O --> Q{"guidance?"}
+    P --> Q
+    Q -->|是| R["consistency_keep 或内容区特征约束"]
+    Q -->|否| S["backend.velocity"]
+    R --> T["Euler 更新 latent"]
+    S --> T
+    T --> U{"走完?"}
+    U -->|否| M
+    U -->|是| V["backend.decode"]
 ```
 
 入口是 `attnflow/tasks/rectangle.py`。它调用：
@@ -227,19 +299,46 @@ return backend.decode(latent)
 
 ### 5.2 设计中的流程
 
-```text
-I_in + M_content
-    -> 扫描四边，按这张图自己的阈值 τ 切段
-    -> 画出 M_pw：内部为 1，边界只有水平和竖直段
-    -> handle 仍来自 M_content，target 改成 M_pw
-    -> 仍用 preview_out_image_m 生成点对
-    -> 阶段一：现有 copy-paste 拖点，得到 I_drag
-    -> I_pw = I_drag * M_pw，M_pw 外面置 0
-    -> 阶段二：M_inpaint = 1 - M_pw，对 I_pw 做 diffusion inpainting
-    -> I_out = I_inpainted * M_inpaint + I_pw * M_pw
+下面是已经定下来的设计，不是已经跑通的程序。和前两代相比，target 不再是全图画布，并且多了置空和 inpainting。
+
+```mermaid
+flowchart TD
+    A["I_in + M_content"] --> B["扫描四边缝宽"]
+    B --> C["按这张图计算 tau"]
+    C --> D["切段并画出 M_pw"]
+    D --> E["handle 来自 M_content"]
+    D --> F["target = M_pw"]
+    E --> G["preview_out_image_m"]
+    F --> G
+    G --> H["阶段一: Z-Image copy-paste 拖点"]
+    H --> I["I_drag"]
+    I --> J["I_pw = I_drag * M_pw"]
+    J --> K["M_pw 外面置 0"]
+    K --> L["阶段二输入: I_pw + M_inpaint = 1 - M_pw"]
+    L --> M["同一套 Z-Image 做 inpaint"]
+    M --> N["每个去噪步写回已知区"]
+    N --> O["I_inpainted"]
+    O --> P["I_out = I_inpainted * M_inpaint + I_pw * M_pw"]
 ```
 
 两阶段之间只交接像素图和 `M_pw`，不交接阶段一的 latent。
+
+```mermaid
+flowchart LR
+    subgraph s1 ["阶段一"]
+        A1["I_in"] --> B1["拖到 M_pw"]
+        B1 --> C1["I_pw, 洞外为 0"]
+    end
+    subgraph handoff ["只传像素"]
+        C1 --> D1["I_pw"]
+        C1 --> E1["M_pw"]
+    end
+    subgraph s2 ["阶段二"]
+        D1 --> F1["inpaint 空洞"]
+        E1 --> F1
+        F1 --> G1["I_out 完整矩形"]
+    end
+```
 
 阈值不手写固定像素。每张图自己算：
 
@@ -277,8 +376,10 @@ I_in + M_content
 
 ## 7. 建议阅读顺序
 
-1. 本文，先建立三条路线的关系。
+1. 本文，先看图，建立三条路线的关系。
 2. `AttnDrag2Rect/region_fill_attn.py`，看第一代入口。
 3. `AttnDragFrontier/plan.md` 和 `attnflow/loop.py`，看第二代怎么换基座。
 4. `AttnDragPiecewise/design.md`，看第三代准备怎么改几何。
 5. `rules.md`，看代码如何在本地、服务器和 GitHub 之间同步。
+
+GitHub 会渲染本文中的 mermaid 图。若本地编辑器不显示图，以 GitHub 页面为准。
