@@ -54,7 +54,10 @@ Harbo 当前路径约定：
 
 Atlas、Hera 上原来的 `AttnDrag2Rect`、`AttnDragFrontier` 目录先留作旧副本。新实验从 `FRG` 克隆里的对应子目录跑。旧目录不再作为同步源。
 
-2026-12-27 核对：Atlas 访问 `https://github.com` 超时，服务器上不能直接 `git clone` / `git pull`。在 Atlas 能访问 GitHub 之前，服务器同步按这个顺序做：本地先与 GitHub 对齐，再把同一 commit 送到 Atlas。Atlas 恢复访问 GitHub 之后，改回在服务器上 `git pull --ff-only origin main`。
+2026-12-27 核对：
+
+- Atlas 访问 `https://github.com` 超时，服务器上不能直接 `git clone` / `git pull`。在 Atlas 能访问 GitHub 之前，服务器同步按这个顺序做：本地先与 GitHub 对齐，再把同一 commit 送到 Atlas。Atlas 恢复访问 GitHub 之后，改回在服务器上 `git pull --ff-only origin main`。
+- Hera 可以访问 GitHub。`/home/denghaobo/projects/FRG` 已从 GitHub clone，之后在 Hera 上直接 `git pull --ff-only origin main`。
 
 dimanche 的本地路径和服务器路径，等对方确认后补进本节。在那之前，dimanche 把自己的路径写在本地文件 `machines.local.md`，这个文件不提交。
 
