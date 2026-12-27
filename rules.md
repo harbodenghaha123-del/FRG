@@ -9,9 +9,9 @@ GitHub 仓库：`https://github.com/harbodenghaha123-del/FRG`
 | 角色 | 称呼 | GitHub | 职责 |
 | --- | --- | --- | --- |
 | 仓库所有者 | Harbo | `harbodenghaha123-del` | 邀请合作者、保护 `main`、确认首次推送 |
-| 合作研究者 | dimanche | 待 dimanche 提供 GitHub 用户名 | 在自己的本地和服务器上克隆、修改、同步 |
+| 合作研究者 | dimanche | `Dimache-LWK` | 在自己的本地和服务器上克隆、修改、同步 |
 
-dimanche 的 GitHub 用户名确认之前，不发送邀请，也不把任何账号写进协作者名单。
+2026-12-27 已邀请 `Dimache-LWK`，对方已接受，当前权限是 Write。
 
 ## 2. 什么叫一致
 
@@ -54,7 +54,7 @@ Harbo 当前路径约定：
 
 Atlas、Hera 上原来的 `AttnDrag2Rect`、`AttnDragFrontier` 目录先留作旧副本。新实验从 `FRG` 克隆里的对应子目录跑。旧目录不再作为同步源。
 
-2026-12-27 核对：Atlas 访问 `https://github.com` 超时，服务器上不能直接 `git clone` / `git pull`。当天已用本地 bundle 把 Atlas 的 `/home2/denghaobo/projects/FRG` 放到与 GitHub `main` 相同的 commit `6e593e9`。在 Atlas 能访问 GitHub 之前，服务器同步按这个顺序做：本地先与 GitHub 对齐，再把同一 commit 送到 Atlas。Atlas 恢复访问 GitHub 之后，改回在服务器上 `git pull --ff-only origin main`。
+2026-12-27 核对：Atlas 访问 `https://github.com` 超时，服务器上不能直接 `git clone` / `git pull`。在 Atlas 能访问 GitHub 之前，服务器同步按这个顺序做：本地先与 GitHub 对齐，再把同一 commit 送到 Atlas。Atlas 恢复访问 GitHub 之后，改回在服务器上 `git pull --ff-only origin main`。
 
 dimanche 的本地路径和服务器路径，等对方确认后补进本节。在那之前，dimanche 把自己的路径写在本地文件 `machines.local.md`，这个文件不提交。
 
@@ -117,11 +117,10 @@ git pull --ff-only origin main
 
 ## 7. 邀请 dimanche 加入
 
-1. dimanche 提供自己的 GitHub 用户名。
-2. Harbo 打开仓库页面：`Settings` → `Collaborators` → `Add people`，权限选 `Write`。
-3. dimanche 在 GitHub 通知或邮件里接受邀请。
-4. dimanche 在本地执行第 3 节的 clone，再在自己的 GPU 服务器上 clone 同一仓库。
-5. 双方各跑一遍第 2 节的检查命令，确认 `HEAD` 相同。
+1. dimanche 的 GitHub 用户名是 `Dimache-LWK`，已接受 Write 权限邀请。
+2. dimanche 在本地 clone 本仓库，再在自己的 GPU 服务器上 clone 同一仓库。
+3. 双方各跑一遍第 2 节的检查命令，确认 `HEAD` 相同。
+4. dimanche 把自己的本地路径和服务器路径发来后，补进第 3 节。
 
 仓库现在是公开的。能 clone 不等于能 push。要往 `FRG` 推送，必须先成为 collaborator，或由 Harbo 合并对方的 fork PR。默认走 collaborator，不走互相 fork，以免出现两套 `main`。
 
@@ -140,6 +139,6 @@ git pull --ff-only origin main
 1. Harbo 把当前三个项目推进 `main`。
 2. Harbo 的 Windows 本地以 `FirstResearch\FRG` 为 git 工作副本。
 3. Harbo 在 Atlas 上 clone `FRG`，之后 Atlas 用这份克隆跑实验。
-4. dimanche 提供 GitHub 用户名并接受邀请。
+4. dimanche 已接受 `Dimache-LWK` 的 collaborator 邀请。
 5. dimanche 在本地和自己的服务器上 clone，并回报 `git rev-parse HEAD`。
 6. 四处 commit 一致后，旧的非 git 目录只保留备份，不再双向拷贝。
