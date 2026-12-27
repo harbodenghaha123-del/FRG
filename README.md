@@ -10,7 +10,7 @@
 | `AttnDragFrontier/` | 同一套整图矩形化，换到 Z-Image、FLUX.2 Klein 等基座 |
 | `AttnDragPiecewise/` | 阈值分段矩形化：先收到 piecewise 边界，再 inpainting |
 
-协作和同步协议见 [rules.md](rules.md)。开始改代码或让 Agent 工作之前，先读那份文件。
+三条路线的方法流程、共同点和当前进度见 [overview.md](overview.md)。协作和同步协议见 [rules.md](rules.md)。开始改代码或让 Agent 工作之前，先读这两份文件。
 
 ## 不放进本仓库的东西
 
